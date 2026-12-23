@@ -3,9 +3,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vtz5c1oR5XKNG54WI+e6EWR/FlNluruSThcJ/2I+ax0='; connect-src https://zzxvaczywehwhmxkqgqo.supabase.co/functions/v1/social-connect/instagram-return; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Return to Boost Cam</title>
 <style>body{color:#f7f8f8;background:#101716;font:1.1rem/1.5 system-ui;margin:16vh auto;padding:24px;max-width:28rem}h1{color:#cdf4d8;font-size:1.7rem}</style>
 <h1>Return to Boost Cam</h1>
 <p>Open Boost Cam on your iPhone and try connecting Instagram again. Keep this link private.</p>
+<script>(async () => {
+  const query = new URLSearchParams(location.search);
+  history.replaceState(null, "", location.pathname);
+  const message = document.querySelector("p");
+  const state = query.get("state");
+  const code = query.get("code");
+  if (query.has("error") || query.getAll("state").length !== 1 ||
+      query.getAll("code").length !== 1 || !state || !code) return;
+  message.textContent = "Finishing your sign-in…";
+  try {
+    const response = await fetch("https://zzxvaczywehwhmxkqgqo.supabase.co/functions/v1/social-connect/instagram-return", {
+      method: "POST", mode: "cors", credentials: "omit", redirect: "error",
+      cache: "no-store", keepalive: true, signal: AbortSignal.timeout(12000),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ state, code })
+    });
+    if (!response.ok) throw new Error();
+    message.textContent = "Open Boost Cam on this iPhone to finish connecting Instagram.";
+  } catch {
+    message.textContent = "This sign-in couldn’t be completed. Start again in Boost Cam.";
+  }
+})();
+</script>
 </html>
