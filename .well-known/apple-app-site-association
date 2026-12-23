@@ -4,7 +4,8 @@
       {
         "appIDs": ["J4K32PS9M7.com.marianpliatsko.BoostCam"],
         "components": [
-          { "/": "/boost-cam/staging/tiktok.html" }
+          { "/": "/boost-cam/staging/tiktok.html" },
+          { "/": "/boost-cam/staging/instagram.html" }
         ]
       }
     ]
